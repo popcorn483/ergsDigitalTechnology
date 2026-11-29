@@ -289,7 +289,7 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
   <p style="margin:8px 0 0"><button type="button" class="tp-mini" id="cd-reset">Reset to CCEA’s dates</button></p>
  </details>
 </section>
-<nav class="tabs" role="tablist" aria-label="Teacher area sections"><a href="#visits" role="tab" id="t-visits" aria-controls="visits" aria-selected="true" class="t-pup">Pupil tracking<span class="t-badge" id="t-badge" hidden></span></a><a href="#packs" role="tab" id="t-packs" aria-controls="packs" aria-selected="false">Topic packs</a><a href="#test" role="tab" id="t-test" aria-controls="test" aria-selected="false">Build a test</a><a href="#trends" role="tab" id="t-trends" aria-controls="trends" aria-selected="false">Exam trends</a><a href="#sow" role="tab" id="t-sow" aria-controls="sow" aria-selected="false">Scheme of work</a><a href="#ks3" role="tab" id="t-ks3" aria-controls="ks3" aria-selected="false">KS3 topics</a><a href="#gloss" role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">Key terms</a></nav>
+<nav class="tabs" role="tablist" aria-label="Teacher area sections"><a href="#visits" role="tab" id="t-visits" aria-controls="visits" aria-selected="true" class="t-pup">Pupil tracking<span class="t-badge" id="t-badge" hidden></span></a><a href="#packs" role="tab" id="t-packs" aria-controls="packs" aria-selected="false">Topic packs</a><a href="#test" role="tab" id="t-test" aria-controls="test" aria-selected="false">Build a test</a><a href="#trends" role="tab" id="t-trends" aria-controls="trends" aria-selected="false">Exam trends</a><a href="#sow" role="tab" id="t-sow" aria-controls="sow" aria-selected="false">Scheme of work</a><a href="#ks3" role="tab" id="t-ks3" aria-controls="ks3" aria-selected="false">KS3 topics</a><a href="#gloss" role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">Key terms</a><a href="#qfind" role="tab" id="t-qfind" aria-controls="qfind" aria-selected="false">Find a question</a></nav>
 
 <section id="packs" role="tabpanel" aria-labelledby="t-packs">
  <div class="hrow"><h2>CCEA questions by topic</h2><button type="button" class="ib" aria-expanded="false" aria-controls="i-packs" aria-label="About topic packs" title="About topic packs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></button></div>
@@ -433,6 +433,21 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
    <div id="xt-list"></div>
   </div>
  </div>
+</section>
+<section id="qfind" role="tabpanel" aria-labelledby="t-qfind" hidden>
+ <div class="hrow"><h2>Search the CCEA past papers</h2></div>
+ <p class="gl-p">Type or paste a question, or any part of it, to get the CCEA question and its mark scheme. Spelling slips and missing words are fine.</p>
+ <div class="card">
+  <form id="qf-f" class="qf-f" autocomplete="off" role="search">
+   <label class="qf-q">Question text <textarea id="qf-q" rows="2" placeholder="e.g. describe the purpose of a server"></textarea></label>
+   <div class="rp-row"><label>Unit <select id="qf-book"><option value="">All units</option><option value="U1">GCSE Unit 1</option><option value="U4">GCSE Unit 4</option><option value="AS1">AS 1</option><option value="AS2">AS 2</option><option value="A21">A2 1</option></select></label>
+   <label class="qf-chk"><input type="checkbox" id="qf-ms"> Also search the mark schemes</label>
+   <button type="submit" class="tp-dl pri">Find</button></div>
+  </form>
+  <p class="gl-count" id="qf-n" aria-live="polite">Loading the questions…</p>
+ </div>
+ <div class="tp-status" id="qf-status" role="status" aria-live="polite" hidden><span id="qf-status-t"></span><progress id="qf-bar" max="1" value="0" hidden></progress></div>
+ <ol class="qf-l" id="qf-l"></ol>
 </section>
 <section id="sow" role="tabpanel" aria-labelledby="t-sow" hidden>
 <div class="hrow noprint"><h2>Scheme of work</h2><button type="button" class="ib" aria-expanded="false" aria-controls="i-sow" aria-label="About the scheme of work" title="About the scheme of work"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></button></div>
@@ -587,7 +602,7 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
 (function(){
   /* tabs: #packs (default) and #sow */
   var tabs=document.querySelectorAll('.tabs a');
-  function show(id){if(['sow','test','trends','packs','ks3','gloss'].indexOf(id)<0)id='visits';tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+  function show(id){if(['sow','test','trends','packs','ks3','gloss','qfind'].indexOf(id)<0)id='visits';tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
   tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();var id=t.getAttribute('aria-controls');history.replaceState(null,'','#'+id);show(id)});
     t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()}})});
   show(location.hash.slice(1)); window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
@@ -1389,7 +1404,7 @@ window.EXAM_DATES={"_help":"Exam dates shown in the Teacher area countdown. Edit
     const v = q.get('v'), go = btns.find(b => b.dataset.pk === v); if (go) go.click();
   }
   const needPapers = () => new Promise(res => {
-    const secs = ['packs', 'test', 'trends'].map(id => document.getElementById(id)).filter(Boolean), on = () => secs.some(x => !x.hidden);
+    const secs = ['packs', 'test', 'trends', 'qfind'].map(id => document.getElementById(id)).filter(Boolean), on = () => secs.some(x => !x.hidden);
     if (!secs.length || on()) return res();
     const mo = new MutationObserver(() => { if (on()) { mo.disconnect(); res(); } }); secs.forEach(x => mo.observe(x, { attributes: true, attributeFilter: ['hidden'] }));
   });
@@ -3912,7 +3927,7 @@ html[data-theme="dark"] #ac-sel[aria-pressed="true"]{color:var(--accent-ink,#0E1
   var IC = { camera: I('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'), home: I('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), pupils: I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.8.2 4.8 1.9 5.4 4.9"/>'), classes: I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/>'),
     topics: I('<path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/>'), tests: I('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v2h6v-2M8.5 11l2 2 4-4M8.5 17h7"/>'), reports: I('<path d="M6 3.5h9l3 3v14H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/>'), week: I('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
     work: I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'), comps: I('<path d="M7 4h10v4a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4"/>'),
-    packs: I('<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>'), test: I('<path d="M9 3.5h6M10 3.5v5L5 18a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9.5v-5"/>'), trends: I('<path d="M3.5 17l5-5 4 4 8-8"/><path d="M15 8h5.5v5.5"/>'), sow: I('<path d="M5 4h14v16H5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>'), ks3: I('<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>'), gloss: I('<path d="M5 4.5h10.5a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10.5M9 8.5h6M9 11h4"/>'), back: I('<path d="M15 5l-7 7 7 7"/>'),
+    packs: I('<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>'), test: I('<path d="M9 3.5h6M10 3.5v5L5 18a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9.5v-5"/>'), trends: I('<path d="M3.5 17l5-5 4 4 8-8"/><path d="M15 8h5.5v5.5"/>'), sow: I('<path d="M5 4h14v16H5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>'), ks3: I('<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>'), gloss: I('<path d="M5 4.5h10.5a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10.5M9 8.5h6M9 11h4"/>'), qfind: I('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M8 10.5h5"/>'), back: I('<path d="M15 5l-7 7 7 7"/>'),
     menu: I('<path d="M4 6.5h16M4 12h16M4 17.5h16"/>'), search: I('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'), check: I('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
     filter: I('<path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/>'), sort: I('<path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/>'), dots: I('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
     refresh: I('<path d="M19.5 12a7.5 7.5 0 11-2.2-5.3M19.5 4.5v4.5H15"/>'), download: I('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>'), key: I('<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5"/>'),
@@ -3926,7 +3941,7 @@ html[data-theme="dark"] #ac-sel[aria-pressed="true"]{color:var(--accent-ink,#0E1
     ['Pupils', [['p-pupils', 'Pupils', 'pupils', '#t-badge'], ['p-classes', 'Classes & zones', 'classes', '#cl-badge'], ['p-teachers', 'Teachers', 'key']]],
     ['Progress', [['p-topics', 'Topics', 'topics'], ['p-tests', 'Topic tests', 'tests'], ['p-reports', 'Reports', 'reports'], ['p-week', 'Weekly report', 'week'], ['checker', 'Mark in Claude', 'camera', null, 'checker.html']]],
     ['Communicate', [['p-work', 'Set work & messages', 'work'], ['p-comps', 'Competitions', 'comps']]],
-    ['Teaching resources', [['packs', 'Topic packs', 'packs'], ['test', 'Build a test', 'test'], ['trends', 'Exam trends', 'trends'], ['sow', 'Scheme of work', 'sow'], ['ks3', 'KS3 topics', 'ks3'], ['gloss', 'Key terms', 'gloss']]]];
+    ['Teaching resources', [['packs', 'Topic packs', 'packs'], ['test', 'Build a test', 'test'], ['trends', 'Exam trends', 'trends'], ['sow', 'Scheme of work', 'sow'], ['ks3', 'KS3 topics', 'ks3'], ['gloss', 'Key terms', 'gloss'], ['qfind', 'Find a question', 'qfind']]]];
   var TITLE = {}; NAV.forEach(function (g) { g[1].forEach(function (x) { TITLE[x[0]] = x[1]; }); });
   /* build: sidebar + top bar, the page moved into the main column */
   document.body.classList.add('ta-on');
@@ -4187,6 +4202,160 @@ table{width:100%;border-collapse:collapse}td{vertical-align:top;padding:6px 8px;
   /* load when the tab is first opened */
   const sec = $('#gloss'); if (!sec.hidden) start();
   new MutationObserver(() => { if (!sec.hidden) start(); }).observe(sec, { attributes: true, attributeFilter: ['hidden'] });
+})();
+</script>
+
+<style>
+.qf-f{display:grid;gap:10px}.qf-q{display:grid;gap:4px;font-weight:700}.qf-q textarea{font:inherit;font-weight:400;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;resize:vertical;width:100%;box-sizing:border-box}
+.qf-f .rp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.qf-chk{display:flex;gap:6px;align-items:center;font-size:14px}
+ol.qf-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qf-i{border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--card-shadow)}
+.qf-i>summary{cursor:pointer;padding:12px 14px;list-style:none;display:grid;gap:3px}.qf-i>summary::-webkit-details-marker{display:none}
+.qf-h{font-weight:800;font-size:15px}.qf-h small{font-weight:600;color:var(--ink-2)}.qf-sn{font-size:14px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qf-i[open] .qf-sn{display:none}
+.qf-b{padding:0 14px 14px;display:grid;gap:10px}
+.qf-b h4{margin:0 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.qf-t{white-space:pre-wrap;margin:0;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:10px;background:var(--accent-soft,rgba(0,0,0,.04))}
+.qf-t.ms{background:rgba(30,142,78,.08);border-left:4px solid #1E8E4E}
+.qf-t mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}.qf-m{color:#1E6E3E;font-weight:800}
+.qf-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qf-btns small{color:var(--ink-2)}
+.qf-tp{font-size:13px;color:var(--ink-2)}
+</style>
+<script>
+/* FIND A QUESTION: type any part of a CCEA question and get the question and its mark scheme back.
+   Data: papers/marking.json ("BOOK|Series|Q" -> {m, q, ms}: the text read off the question papers and mark schemes) and
+   papers/topics.json (which topic each question is in). The original PDF crops come from the topic-pack engine (TeacherPacks). */
+(function () {
+  const sec = document.getElementById('qfind'); if (!sec) return;
+  const $ = s => sec.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const UNIT = { U1: 'GCSE Unit 1', U4: 'GCSE Unit 4', AS1: 'AS 1', AS2: 'AS 2', A21: 'A2 1' };
+  const STOP = new Set('a an the of and or to in on for is are be by with as at it its this that which what from into your their they them you can will would should could how why when where who using use used each one two three any some following'.split(' '));
+  const NOISE = /^(available( marks)?|marks|marks re-?mark|re-?mark|examiner( only)?|only|\d{1,3}|\[turn over\]|turn over)$/i;
+  const clean = t => String(t || '').replace(/\r/g, '').split('\n').map(l => l.replace(/\s*Examiner Only\s*/gi, ' ').replace(/\s*Marks\s+Re-?mark\s*/gi, ' ').replace(/[ \t]+$/, '')).filter(l => !NOISE.test(l.trim())).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  const norm = t => ' ' + String(t || '').toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  const serLabel = s => /^\d{4}$/.test(s) ? 'Summer ' + s : s;
+  const yr = s => { const m = /(20\d\d)/.exec(s); return m ? +m[1] : 0; };
+  let ALL = null, VOCAB = null, TOPIC = {}, loading = null;
+
+  function lev1(a, b) {   /* true when a and b differ by at most one edit */
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return e + (a.length - i) + (b.length - j) <= 1;
+  }
+  async function getJ(u) {
+    try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { }
+    try { const c = await caches.match(new URL(u, location.href).href); if (c) return await c.json(); } catch (e) { }
+    throw new Error('Could not load ' + u);
+  }
+  function load() {
+    return loading || (loading = (async () => {
+      const [mk, tp] = await Promise.all([getJ('papers/marking.json'), getJ('papers/topics.json').catch(() => null)]);
+      if (tp) for (const b of tp.books) for (const t of b.topics) for (const it of t.items) (TOPIC[it.k] = TOPIC[it.k] || []).push(t.title);
+      VOCAB = new Set();
+      ALL = Object.keys(mk).map(k => {
+        const [b, s, q] = k.split('|'), v = mk[k], qt = clean(v.q), mt = clean(v.ms), nq = norm(qt), nm = norm(mt);
+        const wq = new Set(nq.trim().split(' ')), wm = new Set(nm.trim().split(' '));
+        wq.forEach(w => VOCAB.add(w)); wm.forEach(w => VOCAB.add(w));
+        return { k, b, s, q, m: v.m, qt, mt, nq, nm, wq, wm };
+      });
+    })());
+  }
+  /* each query word -> the words in the papers that count as it (itself, a longer form, or a one-letter slip) */
+  function variants(w) {
+    const out = new Set(); if (VOCAB.has(w)) out.add(w);
+    for (const v of VOCAB) {
+      if (v === w) continue;
+      if (w.length >= 4 && v.startsWith(w) && v.length - w.length <= 4) out.add(v);
+      else if (w.length >= 5 && lev1(w, v)) out.add(v);
+    }
+    return out;
+  }
+  function search(text, book, inMs) {
+    const nqry = norm(text), words = nqry.trim().split(' ').filter(Boolean);
+    const keys = [...new Set(words.filter(w => !STOP.has(w) && (w.length > 1 || /\d/.test(w))))];
+    if (!keys.length && nqry.trim().length < 3) return { hits: [], hl: new Set() };
+    const vs = keys.map(variants), hl = new Set(); vs.forEach(s => s.forEach(w => hl.add(w)));
+    const phrase = nqry.trim().length >= 6 ? nqry : null;
+    const hits = [];
+    for (const e of ALL) {
+      if (book && e.b !== book) continue;
+      let sc = 0;
+      if (phrase && e.nq.includes(phrase)) sc = 10 + phrase.length / 100;
+      else if (phrase && inMs && e.nm.includes(phrase)) sc = 8 + phrase.length / 100;
+      else if (keys.length) {
+        let got = 0;
+        keys.forEach((w, i) => {
+          if (e.wq.has(w)) got += 1; else if ([...vs[i]].some(v => e.wq.has(v))) got += .85;
+          else if (inMs && (e.wm.has(w) || [...vs[i]].some(v => e.wm.has(v)))) got += .6;
+        });
+        let fr = got / keys.length;
+        for (let i = 0; i + 1 < words.length; i++) if (e.nq.includes(' ' + words[i] + ' ' + words[i + 1] + ' ')) fr += .08;   /* words in the same order */
+        if (got / keys.length >= (keys.length <= 2 ? 1 : .6)) sc = fr;
+      }
+      if (sc) hits.push({ e, sc });
+    }
+    hits.sort((a, b) => b.sc - a.sc || yr(b.e.s) - yr(a.e.s));
+    return { hits, hl };
+  }
+  function mark(text, hl, ms) {
+    let h = esc(text).replace(/[A-Za-z0-9’']+/g, w => hl.has(w.toLowerCase().replace(/[’']/g, '')) ? '<mark>' + w + '</mark>' : w);
+    return ms ? h.replace(/\[(\d+(?:\s*[–-]\s*\d+)?)\]/g, '<span class="qf-m">[$1]</span>') : h;
+  }
+  const head = e => `${UNIT[e.b] || e.b} · ${serLabel(e.s)} · Q${e.q}`;
+  const plainCopy = e => `${head(e)}${e.m ? ` [${e.m} mark${e.m === 1 ? '' : 's'}]` : ''}\n\nQUESTION\n${e.qt}\n\nMARK SCHEME\n${e.mt}\n`;
+
+  async function pdf(e, btn) {
+    const TP = window.TeacherPacks; const st = { box: $('#qf-status'), text: $('#qf-status-t'), bar: $('#qf-bar') };
+    if (!TP) { st.box.hidden = false; st.box.className = 'tp-status err'; st.text.textContent = 'The PDF maker is not available on this page.'; return; }
+    btn.disabled = true; st.box.hidden = false; st.box.className = 'tp-status'; st.text.textContent = 'Loading the papers…';
+    const D = await TP.ready, book = D.topics.books.find(b => b.id === e.b);
+    let it = null; if (book) for (const t of book.topics) { it = t.items.find(x => x.k === e.k); if (it) break; }
+    if (!it) { st.box.className = 'tp-status err'; st.text.textContent = 'This question is not in the topic lists, so its PDF could not be made.'; btn.disabled = false; return; }
+    const name = `${book.short} – ${serLabel(e.s)} – Q${e.q}`;
+    TP.download('full', btn, { title: name, heading: `${serLabel(e.s)} Q${e.q}`, kicker: `${book.short.toUpperCase()} · CCEA PAST-PAPER QUESTION`, docTitle: name, file: name, layout: 'standard', items: [{ book, it }] },
+      { dls: [btn], status: st, after: () => { btn.disabled = false; } });
+  }
+  function item(e, hl, open) {
+    const li = document.createElement('li'), d = document.createElement('details'); d.className = 'qf-i'; d.open = open;
+    const tps = [...new Set(TOPIC[e.k] || [])];
+    d.innerHTML = `<summary><span class="qf-h">${esc(head(e))}${e.m ? ` <small>· ${e.m} mark${e.m === 1 ? '' : 's'}</small>` : ''}</span><span class="qf-sn">${esc(e.qt.replace(/\s+/g, ' ').slice(0, 160))}</span></summary>
+      <div class="qf-b">${tps.length ? `<div class="qf-tp">Topic: ${tps.map(esc).join('; ')}</div>` : ''}
+      <div><h4>Question</h4><pre class="qf-t">${mark(e.qt, hl)}</pre></div>
+      <div><h4>Mark scheme</h4><pre class="qf-t ms">${mark(e.mt, hl, true)}</pre></div>
+      <div class="qf-btns"><button type="button" class="tp-dl" data-a="copy">Copy text</button><button type="button" class="tp-dl" data-a="pdf">Original as PDF</button><small>The PDF shows the question and mark scheme exactly as CCEA printed them, with any diagrams and the question’s lead-in.</small></div></div>`;
+    d.querySelector('[data-a="copy"]').addEventListener('click', async ev => {
+      const b = ev.currentTarget; try { await navigator.clipboard.writeText(plainCopy(e)); b.textContent = 'Copied ✓'; } catch (x) { b.textContent = 'Copy failed'; } setTimeout(() => { b.textContent = 'Copy text'; }, 1600);
+    });
+    d.querySelector('[data-a="pdf"]').addEventListener('click', ev => pdf(e, ev.currentTarget));
+    li.append(d); return li;
+  }
+  let timer = 0;
+  function run() {
+    const text = $('#qf-q').value, book = $('#qf-book').value, inMs = $('#qf-ms').checked, list = $('#qf-l'), n = $('#qf-n');
+    try { localStorage.setItem('teacher.qf', JSON.stringify({ book, inMs })); } catch (e) { }
+    list.innerHTML = '';
+    if (!ALL) return;
+    if (!text.trim()) { n.textContent = `${ALL.length} CCEA questions to search${book ? ' in ' + UNIT[book] : ''}.`; return; }
+    const { hits, hl } = search(text, book, inMs), top = hits.slice(0, 25);
+    n.textContent = hits.length ? (hits[0].sc >= 8 ? 'Found the question.' : `${hits.length} question${hits.length === 1 ? '' : 's'} match${hits.length === 1 ? 'es' : ''}${hits.length > 25 ? ', best 25 shown' : ''}.`) + (hits.length > 1 ? ' Best match first; tap a question to open it.' : '')
+      : `No questions match${book ? ' in ' + UNIT[book] : ''}. Try fewer or different words${inMs ? '' : ', or tick “Also search the mark schemes”'}.`;
+    top.forEach((h, i) => list.append(item(h.e, hl, i === 0 || (h.sc >= 8 && i < 3))));
+  }
+  let started = false;
+  async function start() {
+    if (started) return; started = true;
+    try { const p = JSON.parse(localStorage.getItem('teacher.qf') || '{}'); if (p.book) $('#qf-book').value = p.book; $('#qf-ms').checked = !!p.inMs; } catch (e) { }
+    $('#qf-f').addEventListener('submit', ev => { ev.preventDefault(); clearTimeout(timer); run(); });
+    $('#qf-q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 300); });
+    $('#qf-q').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); clearTimeout(timer); run(); } });
+    ['#qf-book', '#qf-ms'].forEach(s => $(s).addEventListener('change', run));
+    try { await load(); } catch (e) { $('#qf-n').textContent = 'The questions could not be loaded. Check the connection and reload the page.'; return; }
+    run(); $('#qf-q').focus();
+  }
+  if (!sec.hidden) start();
+  new MutationObserver(() => { if (!sec.hidden) start(); }).observe(sec, { attributes: true, attributeFilter: ['hidden'] });
+  window.QFind = { load, search: (t, b, m) => search(t, b, m).hits.map(h => ({ k: h.e.k, sc: +h.sc.toFixed(2) })) };   /* for testing */
 })();
 </script>
 
