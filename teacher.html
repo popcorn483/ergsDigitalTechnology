@@ -452,6 +452,12 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
 <section id="grades" role="tabpanel" aria-labelledby="t-grades" hidden>
  <div class="hrow"><h2>Average CCEA grade boundaries</h2></div>
  <p class="gl-p">The raw mark needed for each grade, averaged over CCEA’s published Raw to Uniform Mark Boundaries for every summer series so far. CCEA sets the raw boundaries afresh each series, so these are a guide for predicting grades, not a promise.</p>
+ <div class="card gb-sum">
+  <h3 class="gl-h">Percentage needed for each grade</h3>
+  <p class="gl-p">The average percentage of the raw marks CCEA has needed for each grade in each unit. Tap a unit name to see its year-by-year raw marks below.</p>
+  <div class="gb-wrap"><table class="gb-t gb-pc" id="gb-sum"></table></div>
+  <p class="gb-note" id="gb-sumn"></p>
+ </div>
  <div class="card">
   <div class="gb-units" id="gb-units" role="tablist" aria-label="Unit"></div>
   <div class="gb-yrs"><span>Years in the average:</span><span id="gb-yrs"></span></div>
@@ -4382,6 +4388,7 @@ ol.qf-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .gb-units button[aria-selected="true"],.gb-course button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .gb-yrs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;margin:0 0 6px}.gb-yrs label{display:inline-flex;gap:4px;align-items:center}
 .gb-note{font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.gb-pc td{font-weight:800;font-size:17px}.gb-pc td.na{color:var(--ink-2);font-weight:400}.gb-pc tbody th button{font:inherit;font-weight:800;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;text-align:left;text-decoration:underline}.gb-pc tbody th small{display:block;font-weight:600;color:var(--ink-2);font-size:12px}.gb-pc tr.on th button{text-decoration:none}.gb-pc tr.on{background:var(--accent-soft,rgba(0,0,0,.04))}
 .gb-wrap{overflow-x:auto}
 table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 .gb-t th,.gb-t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
@@ -4421,12 +4428,24 @@ table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numer
   const unitGrade = (u, ums) => { const U = D.units[u], i = U.ums.findIndex(b => ums >= b); return i < 0 ? 'u' : U.grades[i]; };
   function renderUnits() {
     $('#gb-units').innerHTML = Object.keys(D.units).map(u => `<button type="button" role="tab" data-u="${u}" aria-selected="${u === unit}">${SHORT[u]}</button>`).join('');
-    $('#gb-units').querySelectorAll('button').forEach(b => b.onclick = () => { unit = b.dataset.u; store.set('unit', unit); renderUnits(); renderTable(); });
+    $('#gb-units').querySelectorAll('button').forEach(b => b.onclick = () => { unit = b.dataset.u; store.set('unit', unit); renderUnits(); renderTable(); renderSummary(); });
+  }
+  function renderSummary() {
+    const G = ['a', 'b', 'c*', 'c', 'd', 'e', 'f', 'g'];
+    $('#gb-sum').innerHTML = `<thead><tr><th scope="col">Unit</th>${G.map(g => `<th scope="col">${g.toUpperCase()}</th>`).join('')}</tr></thead><tbody>` +
+      Object.keys(D.units).map(u => {
+        const U = D.units[u], a = avg(u);
+        return `<tr class="${u === unit ? 'on' : ''}"><th scope="row"><button type="button" data-u="${u}">${SHORT[u]}</button><small>out of ${U.max}</small></th>` +
+          G.map(g => { const i = U.grades.indexOf(g); return i < 0 || !a ? '<td class="na">–</td>' : `<td title="about ${Math.round(a[i])} of ${U.max} raw marks">${Math.round(100 * a[i] / U.max)}%</td>`; }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+    $('#gb-sum').querySelectorAll('button').forEach(b => b.onclick = () => { unit = b.dataset.u; store.set('unit', unit); renderUnits(); renderTable(); renderSummary(); $('#gb-units').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    const ex = [...off].sort();
+    $('#gb-sumn').textContent = 'A level units have no C* grade, and AS/A2 units have no F or G.' + (ex.length ? ` Leaving out ${ex.join(', ')} (change this with the year ticks below).` : ' Every year is included; untick a year below to leave it out (2022 had reduced assessment, so its boundaries were unusually low).');
   }
   function renderTable() {
     const U = D.units[unit], ys = years(unit), a = avg(unit);
     $('#gb-yrs').innerHTML = ys.map(y => `<label><input type="checkbox" data-y="${y}" ${off.has(y) ? '' : 'checked'}> ${y}</label>`).join('');
-    $('#gb-yrs').querySelectorAll('input').forEach(c => c.onchange = () => { c.checked ? off.delete(c.dataset.y) : off.add(c.dataset.y); store.set('off', [...off]); renderTable(); renderOut(); });
+    $('#gb-yrs').querySelectorAll('input').forEach(c => c.onchange = () => { c.checked ? off.delete(c.dataset.y) : off.add(c.dataset.y); store.set('off', [...off]); renderTable(); renderOut(); renderSummary(); });
     const notes = ys.filter(y => D.notes[y]).map(y => `${y}: ${D.notes[y]}`);
     $('#gb-note').textContent = `${U.name} (${U.code}), out of ${U.max} raw marks. Average of ${used(unit).length} of ${ys.length} summer series.` + (notes.length ? ' ' + notes.join(' ') : '');
     const n = used(unit);
@@ -4471,7 +4490,7 @@ table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numer
     catch (e) { try { const c = await caches.match(new URL('papers/boundaries.json', location.href).href); D = c && await c.json(); } catch (x) { } }
     if (!D) { $('#gb-note').textContent = 'The grade boundaries could not be loaded. Check the connection and reload the page.'; return; }
     if (!D.units[unit]) unit = 'U1'; if (!COURSES[course]) course = 'gcse';
-    renderUnits(); renderTable(); renderCourse();
+    renderSummary(); renderUnits(); renderTable(); renderCourse();
   }
   if (!sec.hidden) start();
   new MutationObserver(() => { if (!sec.hidden) start(); }).observe(sec, { attributes: true, attributeFilter: ['hidden'] });
