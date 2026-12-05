@@ -289,7 +289,7 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
   <p style="margin:8px 0 0"><button type="button" class="tp-mini" id="cd-reset">Reset to CCEA’s dates</button></p>
  </details>
 </section>
-<nav class="tabs" role="tablist" aria-label="Teacher area sections"><a href="#visits" role="tab" id="t-visits" aria-controls="visits" aria-selected="true" class="t-pup">Pupil tracking<span class="t-badge" id="t-badge" hidden></span></a><a href="#packs" role="tab" id="t-packs" aria-controls="packs" aria-selected="false">Topic packs</a><a href="#test" role="tab" id="t-test" aria-controls="test" aria-selected="false">Build a test</a><a href="#trends" role="tab" id="t-trends" aria-controls="trends" aria-selected="false">Exam trends</a><a href="#sow" role="tab" id="t-sow" aria-controls="sow" aria-selected="false">Scheme of work</a><a href="#ks3" role="tab" id="t-ks3" aria-controls="ks3" aria-selected="false">KS3 topics</a><a href="#gloss" role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">Key terms</a><a href="#qfind" role="tab" id="t-qfind" aria-controls="qfind" aria-selected="false">Find a question</a></nav>
+<nav class="tabs" role="tablist" aria-label="Teacher area sections"><a href="#visits" role="tab" id="t-visits" aria-controls="visits" aria-selected="true" class="t-pup">Pupil tracking<span class="t-badge" id="t-badge" hidden></span></a><a href="#packs" role="tab" id="t-packs" aria-controls="packs" aria-selected="false">Topic packs</a><a href="#test" role="tab" id="t-test" aria-controls="test" aria-selected="false">Build a test</a><a href="#trends" role="tab" id="t-trends" aria-controls="trends" aria-selected="false">Exam trends</a><a href="#sow" role="tab" id="t-sow" aria-controls="sow" aria-selected="false">Scheme of work</a><a href="#ks3" role="tab" id="t-ks3" aria-controls="ks3" aria-selected="false">KS3 topics</a><a href="#gloss" role="tab" id="t-gloss" aria-controls="gloss" aria-selected="false">Key terms</a><a href="#qfind" role="tab" id="t-qfind" aria-controls="qfind" aria-selected="false">Find a question</a><a href="#grades" role="tab" id="t-grades" aria-controls="grades" aria-selected="false">Grade boundaries</a></nav>
 
 <section id="packs" role="tabpanel" aria-labelledby="t-packs">
  <div class="hrow"><h2>CCEA questions by topic</h2><button type="button" class="ib" aria-expanded="false" aria-controls="i-packs" aria-label="About topic packs" title="About topic packs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></button></div>
@@ -449,6 +449,23 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
  <div class="tp-status" id="qf-status" role="status" aria-live="polite" hidden><span id="qf-status-t"></span><progress id="qf-bar" max="1" value="0" hidden></progress></div>
  <ol class="qf-l" id="qf-l"></ol>
 </section>
+<section id="grades" role="tabpanel" aria-labelledby="t-grades" hidden>
+ <div class="hrow"><h2>Average CCEA grade boundaries</h2></div>
+ <p class="gl-p">The raw mark needed for each grade, averaged over CCEA’s published Raw to Uniform Mark Boundaries for every summer series so far. CCEA sets the raw boundaries afresh each series, so these are a guide for predicting grades, not a promise.</p>
+ <div class="card">
+  <div class="gb-units" id="gb-units" role="tablist" aria-label="Unit"></div>
+  <div class="gb-yrs"><span>Years in the average:</span><span id="gb-yrs"></span></div>
+  <p class="gb-note" id="gb-note"></p>
+  <div class="gb-wrap"><table class="gb-t" id="gb-t"></table></div>
+ </div>
+ <div class="card">
+  <h3 class="gl-h">Predict a grade from raw marks</h3>
+  <p class="gl-p">Enter a pupil’s raw marks. Each unit is turned into uniform marks (UMS) using the average boundaries above, then added up for the overall grade.</p>
+  <div class="gb-course" id="gb-course"></div>
+  <div class="gb-in" id="gb-in"></div>
+  <div class="gb-out" id="gb-out" aria-live="polite"></div>
+ </div>
+</section>
 <section id="sow" role="tabpanel" aria-labelledby="t-sow" hidden>
 <div class="hrow noprint"><h2>Scheme of work</h2><button type="button" class="ib" aria-expanded="false" aria-controls="i-sow" aria-label="About the scheme of work" title="About the scheme of work"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></button></div>
 <div class="ip" id="i-sow" hidden><p>Each unit in teaching order: its topics, the lessons for each one, and a rough number of weeks. Topic names open the pupil workbook.</p><p>Weeks = lessons × periods per lesson ÷ periods a week, rounded to the nearest half week (a workbook-only topic counts one lesson per two workbook sections). Coursework units have no weeks: they run to your own deadlines. AS 1 and AS 2 run side by side, so share the A level periods between them. The exam line on each unit compares the weeks left with the scheme’s weeks.</p></div>
@@ -602,7 +619,7 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
 (function(){
   /* tabs: #packs (default) and #sow */
   var tabs=document.querySelectorAll('.tabs a');
-  function show(id){if(['sow','test','trends','packs','ks3','gloss','qfind'].indexOf(id)<0)id='visits';tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+  function show(id){if(['sow','test','trends','packs','ks3','gloss','qfind','grades'].indexOf(id)<0)id='visits';tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
   tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();var id=t.getAttribute('aria-controls');history.replaceState(null,'','#'+id);show(id)});
     t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()}})});
   show(location.hash.slice(1)); window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
@@ -3927,7 +3944,7 @@ html[data-theme="dark"] #ac-sel[aria-pressed="true"]{color:var(--accent-ink,#0E1
   var IC = { camera: I('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'), home: I('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), pupils: I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.8.2 4.8 1.9 5.4 4.9"/>'), classes: I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/>'),
     topics: I('<path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/>'), tests: I('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v2h6v-2M8.5 11l2 2 4-4M8.5 17h7"/>'), reports: I('<path d="M6 3.5h9l3 3v14H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/>'), week: I('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
     work: I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'), comps: I('<path d="M7 4h10v4a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4"/>'),
-    packs: I('<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>'), test: I('<path d="M9 3.5h6M10 3.5v5L5 18a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9.5v-5"/>'), trends: I('<path d="M3.5 17l5-5 4 4 8-8"/><path d="M15 8h5.5v5.5"/>'), sow: I('<path d="M5 4h14v16H5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>'), ks3: I('<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>'), gloss: I('<path d="M5 4.5h10.5a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10.5M9 8.5h6M9 11h4"/>'), qfind: I('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M8 10.5h5"/>'), back: I('<path d="M15 5l-7 7 7 7"/>'),
+    packs: I('<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>'), test: I('<path d="M9 3.5h6M10 3.5v5L5 18a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9.5v-5"/>'), trends: I('<path d="M3.5 17l5-5 4 4 8-8"/><path d="M15 8h5.5v5.5"/>'), sow: I('<path d="M5 4h14v16H5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>'), ks3: I('<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>'), gloss: I('<path d="M5 4.5h10.5a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10.5M9 8.5h6M9 11h4"/>'), grades: I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), qfind: I('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M8 10.5h5"/>'), back: I('<path d="M15 5l-7 7 7 7"/>'),
     menu: I('<path d="M4 6.5h16M4 12h16M4 17.5h16"/>'), search: I('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'), check: I('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
     filter: I('<path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/>'), sort: I('<path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/>'), dots: I('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
     refresh: I('<path d="M19.5 12a7.5 7.5 0 11-2.2-5.3M19.5 4.5v4.5H15"/>'), download: I('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>'), key: I('<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5"/>'),
@@ -3941,7 +3958,7 @@ html[data-theme="dark"] #ac-sel[aria-pressed="true"]{color:var(--accent-ink,#0E1
     ['Pupils', [['p-pupils', 'Pupils', 'pupils', '#t-badge'], ['p-classes', 'Classes & zones', 'classes', '#cl-badge'], ['p-teachers', 'Teachers', 'key']]],
     ['Progress', [['p-topics', 'Topics', 'topics'], ['p-tests', 'Topic tests', 'tests'], ['p-reports', 'Reports', 'reports'], ['p-week', 'Weekly report', 'week'], ['checker', 'Mark in Claude', 'camera', null, 'checker.html']]],
     ['Communicate', [['p-work', 'Set work & messages', 'work'], ['p-comps', 'Competitions', 'comps']]],
-    ['Teaching resources', [['packs', 'Topic packs', 'packs'], ['test', 'Build a test', 'test'], ['trends', 'Exam trends', 'trends'], ['sow', 'Scheme of work', 'sow'], ['ks3', 'KS3 topics', 'ks3'], ['gloss', 'Key terms', 'gloss'], ['qfind', 'Find a question', 'qfind']]]];
+    ['Teaching resources', [['packs', 'Topic packs', 'packs'], ['test', 'Build a test', 'test'], ['trends', 'Exam trends', 'trends'], ['sow', 'Scheme of work', 'sow'], ['ks3', 'KS3 topics', 'ks3'], ['gloss', 'Key terms', 'gloss'], ['qfind', 'Find a question', 'qfind'], ['grades', 'Grade boundaries', 'grades']]]];
   var TITLE = {}; NAV.forEach(function (g) { g[1].forEach(function (x) { TITLE[x[0]] = x[1]; }); });
   /* build: sidebar + top bar, the page moved into the main column */
   document.body.classList.add('ta-on');
@@ -4356,6 +4373,109 @@ ol.qf-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   if (!sec.hidden) start();
   new MutationObserver(() => { if (!sec.hidden) start(); }).observe(sec, { attributes: true, attributeFilter: ['hidden'] });
   window.QFind = { load, search: (t, b, m) => search(t, b, m).hits.map(h => ({ k: h.e.k, sc: +h.sc.toFixed(2) })) };   /* for testing */
+})();
+</script>
+
+<style>
+.gb-units,.gb-course{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gb-units button,.gb-course button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--accent);background:var(--paper);color:var(--accent);border-radius:999px;padding:6px 12px;cursor:pointer}
+.gb-units button[aria-selected="true"],.gb-course button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.gb-yrs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;margin:0 0 6px}.gb-yrs label{display:inline-flex;gap:4px;align-items:center}
+.gb-note{font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.gb-wrap{overflow-x:auto}
+table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.gb-t th,.gb-t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.gb-t thead th{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.gb-t tbody th{text-align:left;font-weight:800}
+.gb-t td.av{font-weight:800;font-size:16px;background:var(--accent-soft,rgba(0,0,0,.04))}
+.gb-t td.yr{color:var(--ink-2)}.gb-t td.off{opacity:.35;text-decoration:line-through}
+.gb-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 10px}
+.gb-in label{display:grid;gap:4px;font-weight:700;font-size:14px}.gb-in input{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;width:100%;box-sizing:border-box}
+.gb-in small{font-weight:600;color:var(--ink-2)}
+.gb-out{display:grid;gap:6px;font-size:15px}.gb-out .tot{font-size:18px;font-weight:800}.gb-out .g{display:inline-block;min-width:2.2em;text-align:center;border-radius:8px;padding:1px 6px;background:var(--accent);color:var(--accent-ink);font-weight:800}
+</style>
+<script>
+/* GRADE BOUNDARIES: the average raw mark CCEA has needed for each grade in each unit (papers/boundaries.json, from CCEA's
+   Raw to Uniform Mark Boundaries PDFs), and a raw mark -> UMS -> grade predictor using those averages. */
+(function () {
+  const sec = document.getElementById('grades'); if (!sec) return;
+  const $ = s => sec.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get(k, d) { try { const v = localStorage.getItem('teacher.gb.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('teacher.gb.' + k, JSON.stringify(v)); } catch (e) { } } };
+  const SHORT = { U1: 'Unit 1', U4: 'Unit 4', U5: 'Unit 5', AS1: 'AS 1', AS2: 'AS 2', A21: 'A2 1' };
+  const COURSES = { gcse: { name: 'GCSE (Programming)', units: ['U1', 'U4', 'U5'] }, as: { name: 'AS level', units: ['AS1', 'AS2'] }, a2: { name: 'A2 1 only', units: ['A21'] } };
+  let D = null, unit = store.get('unit', 'U1'), course = store.get('course', 'gcse'), off = new Set(store.get('off', []));
+  const years = u => Object.keys(D.units[u].raw).sort();
+  const used = u => years(u).filter(y => !off.has(y));
+  function avg(u) {   /* average raw boundary per grade over the chosen years */
+    const U = D.units[u], ys = used(u); if (!ys.length) return null;
+    return U.grades.map((g, i) => ys.reduce((t, y) => t + U.raw[y][i], 0) / ys.length);
+  }
+  /* raw -> UMS by straight lines between the boundaries (0 -> 0, max -> max UMS), as CCEA converts */
+  function toUms(u, raw) {
+    const U = D.units[u], a = avg(u); if (!a) return null;
+    const pts = [[U.max, U.umsMax], ...a.map((r, i) => [r, U.ums[i]]), [0, 0]];
+    raw = Math.max(0, Math.min(U.max, raw));
+    for (let i = 0; i < pts.length - 1; i++) { const [r1, u1] = pts[i], [r0, u0] = pts[i + 1]; if (raw >= r0) return r1 === r0 ? u1 : u0 + (raw - r0) * (u1 - u0) / (r1 - r0); }
+    return 0;
+  }
+  const unitGrade = (u, ums) => { const U = D.units[u], i = U.ums.findIndex(b => ums >= b); return i < 0 ? 'u' : U.grades[i]; };
+  function renderUnits() {
+    $('#gb-units').innerHTML = Object.keys(D.units).map(u => `<button type="button" role="tab" data-u="${u}" aria-selected="${u === unit}">${SHORT[u]}</button>`).join('');
+    $('#gb-units').querySelectorAll('button').forEach(b => b.onclick = () => { unit = b.dataset.u; store.set('unit', unit); renderUnits(); renderTable(); });
+  }
+  function renderTable() {
+    const U = D.units[unit], ys = years(unit), a = avg(unit);
+    $('#gb-yrs').innerHTML = ys.map(y => `<label><input type="checkbox" data-y="${y}" ${off.has(y) ? '' : 'checked'}> ${y}</label>`).join('');
+    $('#gb-yrs').querySelectorAll('input').forEach(c => c.onchange = () => { c.checked ? off.delete(c.dataset.y) : off.add(c.dataset.y); store.set('off', [...off]); renderTable(); renderOut(); });
+    const notes = ys.filter(y => D.notes[y]).map(y => `${y}: ${D.notes[y]}`);
+    $('#gb-note').textContent = `${U.name} (${U.code}), out of ${U.max} raw marks. Average of ${used(unit).length} of ${ys.length} summer series.` + (notes.length ? ' ' + notes.join(' ') : '');
+    const n = used(unit);
+    $('#gb-t').innerHTML = `<thead><tr><th scope="col">Grade</th><th scope="col">Average raw mark</th><th scope="col">%</th><th scope="col">Range</th><th scope="col">UMS</th>${ys.map(y => `<th scope="col">${y}</th>`).join('')}</tr></thead><tbody>` +
+      U.grades.map((g, i) => {
+        const vs = n.map(y => U.raw[y][i]);
+        return `<tr><th scope="row">${g.toUpperCase()}</th><td class="av">${a ? Math.round(a[i]) : '–'}</td><td>${a ? Math.round(100 * a[i] / U.max) + '%' : '–'}</td><td>${vs.length ? Math.min(...vs) + '–' + Math.max(...vs) : '–'}</td><td>${U.ums[i]}</td>` +
+          ys.map(y => `<td class="yr${off.has(y) ? ' off' : ''}">${U.raw[y][i]}</td>`).join('') + '</tr>';
+      }).join('') + `<tr><th scope="row">Max</th><td class="av">${U.max}</td><td>100%</td><td></td><td>${U.umsMax}</td>${ys.map(() => `<td class="yr">${U.max}</td>`).join('')}</tr></tbody>`;
+  }
+  function renderCourse() {
+    $('#gb-course').innerHTML = Object.keys(COURSES).map(c => `<button type="button" data-c="${c}" aria-selected="${c === course}">${COURSES[c].name}</button>`).join('');
+    $('#gb-course').querySelectorAll('button').forEach(b => b.onclick = () => { course = b.dataset.c; store.set('course', course); renderCourse(); });
+    $('#gb-in').innerHTML = COURSES[course].units.map(u => `<label>${SHORT[u]} raw mark <small>out of ${D.units[u].max}</small><input type="number" inputmode="numeric" min="0" max="${D.units[u].max}" data-u="${u}"></label>`).join('');
+    $('#gb-in').querySelectorAll('input').forEach(i => i.oninput = renderOut);
+    renderOut();
+  }
+  function renderOut() {
+    const ins = [...$('#gb-in').querySelectorAll('input')], rows = [], out = $('#gb-out'); let tot = 0, all = true;
+    for (const i of ins) {
+      const u = i.dataset.u, v = i.value.trim(); if (v === '' || isNaN(+v)) { all = false; continue; }
+      const ums = toUms(u, +v); if (ums == null) { all = false; continue; }
+      const r = Math.round(ums); tot += r;
+      rows.push(`<div>${SHORT[u]}: ${Math.min(+v, D.units[u].max)}/${D.units[u].max} raw → <b>${r}/${D.units[u].umsMax} UMS</b> · grade <span class="g">${unitGrade(u, r).toUpperCase()}</span></div>`);
+    }
+    if (all && rows.length) {
+      if (course === 'gcse') {
+        const S = D.subject.gcse, ys = Object.keys(S.astar).filter(y => !off.has(y)), astar = ys.length ? Math.round(ys.reduce((t, y) => t + S.astar[y], 0) / ys.length) : 270;
+        const b = [astar, ...S.ums.slice(1)], i = b.findIndex(x => tot >= x), g = i < 0 ? 'U' : S.grades[i];
+        rows.push(`<div class="tot">GCSE total: ${tot}/${S.max} UMS → <span class="g">${g}</span></div><small>Overall grades: A* ${astar} (CCEA sets A* each series; this is the average), A 240, B 219, C* 201, C 180, D 150, E 120.</small>`);
+      } else if (course === 'as') {
+        const S = D.subject.as, i = S.ums.findIndex(x => tot >= x), g = i < 0 ? 'U' : S.grades[i];
+        rows.push(`<div class="tot">AS total: ${tot}/${S.max} UMS → <span class="g">${g}</span></div><small>AS grades: A 128, B 112, C 96, D 80, E 64 (out of 160). AS is 40% of the A level.</small>`);
+      }
+    }
+    out.innerHTML = rows.join('') || '<small>Enter raw marks to see the predicted grade.</small>';
+  }
+  let started = false;
+  async function start() {
+    if (started) return; started = true;
+    try { D = await fetch('papers/boundaries.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+    catch (e) { try { const c = await caches.match(new URL('papers/boundaries.json', location.href).href); D = c && await c.json(); } catch (x) { } }
+    if (!D) { $('#gb-note').textContent = 'The grade boundaries could not be loaded. Check the connection and reload the page.'; return; }
+    if (!D.units[unit]) unit = 'U1'; if (!COURSES[course]) course = 'gcse';
+    renderUnits(); renderTable(); renderCourse();
+  }
+  if (!sec.hidden) start();
+  new MutationObserver(() => { if (!sec.hidden) start(); }).observe(sec, { attributes: true, attributeFilter: ['hidden'] });
+  window.GradeB = { toUms: (u, r) => D && toUms(u, r), avg: u => D && avg(u) };   /* for testing */
 })();
 </script>
 
