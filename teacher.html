@@ -454,12 +454,13 @@ details.cd-ed input[type=number]{width:4em} .cd-hl{display:flex;gap:6px;align-it
  <p class="gl-p">The raw mark needed for each grade, averaged over CCEA’s published Raw to Uniform Mark Boundaries for every summer series so far. CCEA sets the raw boundaries afresh each series, so these are a guide for predicting grades, not a promise.</p>
  <div class="card gb-sum">
   <h3 class="gl-h">Percentage needed for each grade</h3>
-  <p class="gl-p">The average percentage of the raw marks CCEA has needed for each grade in each unit. Tap a unit name to see its year-by-year raw marks below.</p>
+  <p class="gl-p">The average percentage of the raw marks CCEA has needed for each grade in each unit, over recent years unless you change it below. Tap a unit name to see its year-by-year raw marks below.</p>
   <div class="gb-wrap"><table class="gb-t gb-pc" id="gb-sum"></table></div>
   <p class="gb-note" id="gb-sumn"></p>
  </div>
  <div class="card">
   <div class="gb-units" id="gb-units" role="tablist" aria-label="Unit"></div>
+  <div class="gb-pre" id="gb-pre"><button type="button" data-p="recent">Recent years (2023 on)</button><button type="button" data-p="all">All years</button></div>
   <div class="gb-yrs"><span>Years in the average:</span><span id="gb-yrs"></span></div>
   <p class="gb-note" id="gb-note"></p>
   <div class="gb-wrap"><table class="gb-t" id="gb-t"></table></div>
@@ -4388,6 +4389,7 @@ ol.qf-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .gb-units button[aria-selected="true"],.gb-course button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .gb-yrs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;margin:0 0 6px}.gb-yrs label{display:inline-flex;gap:4px;align-items:center}
 .gb-note{font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.gb-pre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.gb-pre button{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);background:var(--paper);color:inherit;border-radius:8px;padding:5px 10px;cursor:pointer}.gb-pre button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
 .gb-pc td{font-weight:800;font-size:17px}.gb-pc td.na{color:var(--ink-2);font-weight:400}.gb-pc tbody th button{font:inherit;font-weight:800;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;text-align:left;text-decoration:underline}.gb-pc tbody th small{display:block;font-weight:600;color:var(--ink-2);font-size:12px}.gb-pc tr.on th button{text-decoration:none}.gb-pc tr.on{background:var(--accent-soft,rgba(0,0,0,.04))}
 .gb-wrap{overflow-x:auto}
 table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
@@ -4410,7 +4412,7 @@ table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numer
   const store = { get(k, d) { try { const v = localStorage.getItem('teacher.gb.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('teacher.gb.' + k, JSON.stringify(v)); } catch (e) { } } };
   const SHORT = { U1: 'Unit 1', U4: 'Unit 4', U5: 'Unit 5', AS1: 'AS 1', AS2: 'AS 2', A21: 'A2 1' };
   const COURSES = { gcse: { name: 'GCSE (Programming)', units: ['U1', 'U4', 'U5'] }, as: { name: 'AS level', units: ['AS1', 'AS2'] }, a2: { name: 'A2 1 only', units: ['A21'] } };
-  let D = null, unit = store.get('unit', 'U1'), course = store.get('course', 'gcse'), off = new Set(store.get('off', []));
+  let D = null, unit = store.get('unit', 'U1'), course = store.get('course', 'gcse'), off = new Set(store.get('off2', null) || ['2017', '2018', '2019', '2022']);   /* default: recent years (2023 on) */
   const years = u => Object.keys(D.units[u].raw).sort();
   const used = u => years(u).filter(y => !off.has(y));
   function avg(u) {   /* average raw boundary per grade over the chosen years */
@@ -4440,12 +4442,21 @@ table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numer
       }).join('') + '</tbody>';
     $('#gb-sum').querySelectorAll('button').forEach(b => b.onclick = () => { unit = b.dataset.u; store.set('unit', unit); renderUnits(); renderTable(); renderSummary(); $('#gb-units').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     const ex = [...off].sort();
-    $('#gb-sumn').textContent = 'A level units have no C* grade, and AS/A2 units have no F or G.' + (ex.length ? ` Leaving out ${ex.join(', ')} (change this with the year ticks below).` : ' Every year is included; untick a year below to leave it out (2022 had reduced assessment, so its boundaries were unusually low).');
+    const rec = allYears().every(y => off.has(y) === !RECENT(y));
+    $('#gb-sumn').textContent = (rec ? 'Recent years (Summer 2023 to now), which best reflect what CCEA asks for now: boundaries have risen since 2023. ' : !ex.length ? 'All years. Boundaries have risen since 2023, so this is lower than recent papers need. ' : `Leaving out ${ex.join(', ')}. `) + 'Change the years with the buttons and ticks below. A level units have no C* grade, and AS/A2 units have no F or G.';
+  }
+  const allYears = () => [...new Set(Object.values(D.units).flatMap(U => Object.keys(U.raw)))];
+  const RECENT = y => +y >= 2023;
+  function setOff(list) { off = new Set(list); store.set('off2', [...off]); renderTable(); renderOut(); renderSummary(); }
+  function renderPre() {
+    const ys = allYears(), rec = ys.every(y => off.has(y) === !RECENT(y)), all = !off.size;
+    $('#gb-pre').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.p === 'recent' ? rec : all)); b.onclick = () => setOff(b.dataset.p === 'recent' ? ys.filter(y => !RECENT(y)) : []); });
   }
   function renderTable() {
     const U = D.units[unit], ys = years(unit), a = avg(unit);
+    renderPre();
     $('#gb-yrs').innerHTML = ys.map(y => `<label><input type="checkbox" data-y="${y}" ${off.has(y) ? '' : 'checked'}> ${y}</label>`).join('');
-    $('#gb-yrs').querySelectorAll('input').forEach(c => c.onchange = () => { c.checked ? off.delete(c.dataset.y) : off.add(c.dataset.y); store.set('off', [...off]); renderTable(); renderOut(); renderSummary(); });
+    $('#gb-yrs').querySelectorAll('input').forEach(c => c.onchange = () => { c.checked ? off.delete(c.dataset.y) : off.add(c.dataset.y); store.set('off2', [...off]); renderTable(); renderOut(); renderSummary(); });
     const notes = ys.filter(y => D.notes[y]).map(y => `${y}: ${D.notes[y]}`);
     $('#gb-note').textContent = `${U.name} (${U.code}), out of ${U.max} raw marks. Average of ${used(unit).length} of ${ys.length} summer series.` + (notes.length ? ' ' + notes.join(' ') : '');
     const n = used(unit);
