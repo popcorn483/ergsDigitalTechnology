@@ -4410,7 +4410,7 @@ table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numer
   const sec = document.getElementById('grades'); if (!sec) return;
   const $ = s => sec.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = { get(k, d) { try { const v = localStorage.getItem('teacher.gb.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('teacher.gb.' + k, JSON.stringify(v)); } catch (e) { } } };
-  const SHORT = { U1: 'Unit 1', U4: 'Unit 4', U5: 'Unit 5', AS1: 'AS 1', AS2: 'AS 2', A21: 'A2 1' };
+  const SHORT = { U1: 'Unit 1', U4: 'Unit 4', U5: 'Unit 5', AS1: 'AS 1', AS2: 'AS 2', AS: 'AS Level', A21: 'A2 1' };
   const COURSES = { gcse: { name: 'GCSE (Programming)', units: ['U1', 'U4', 'U5'] }, as: { name: 'AS level', units: ['AS1', 'AS2'] }, a2: { name: 'A2 1 only', units: ['A21'] } };
   let D = null, unit = store.get('unit', 'U1'), course = store.get('course', 'gcse'), off = new Set(store.get('off2', null) || ['2017', '2018', '2019', '2022']);   /* default: recent years (2023 on) */
   const years = u => Object.keys(D.units[u].raw).sort();
@@ -4500,6 +4500,12 @@ table.gb-t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numer
     try { D = await fetch('papers/boundaries.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }); }
     catch (e) { try { const c = await caches.match(new URL('papers/boundaries.json', location.href).href); D = c && await c.json(); } catch (x) { } }
     if (!D) { $('#gb-note').textContent = 'The grade boundaries could not be loaded. Check the connection and reload the page.'; return; }
+    /* AS Level: AS 1 + AS 2 together (out of 200 raw, 160 UMS). The unit UMS boundaries add up to the AS ones (64 + 64 = 128 for an A),
+       so the raw mark needed overall in a year is the two units' raw boundaries added together. */
+    { const a = D.units.AS1, b = D.units.AS2, raw = {};
+      Object.keys(a.raw).filter(y => b.raw[y]).forEach(y => { raw[y] = a.raw[y].map((v, i) => v + b.raw[y][i]); });
+      const u = {}; for (const k of Object.keys(D.units)) { u[k] = D.units[k]; if (k === 'AS2') u.AS = { name: 'AS Level: AS 1 and AS 2 combined', code: 'SDT1 + SDT2', course: 'gce', max: a.max + b.max, grades: a.grades, ums: a.ums.map((v, i) => v + b.ums[i]), umsMax: a.umsMax + b.umsMax, raw }; }
+      D.units = u; }
     if (!D.units[unit]) unit = 'U1'; if (!COURSES[course]) course = 'gcse';
     renderSummary(); renderUnits(); renderTable(); renderCourse();
   }
